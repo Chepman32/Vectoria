@@ -1,16 +1,24 @@
 # Vectoria — Offline Vector Illustration & Logo Studio
 
-A fully offline iOS-first app built with React Native, Reanimated, and React Native Skia for professional vector illustration and logo design.
+A **production-ready**, fully offline iOS-first app built with React Native, Reanimated, and React Native Skia for professional vector illustration and logo design.
 
-## Features
+## ✨ Features
 
 - **Fully Offline**: All features work without internet connectivity
-- **Vector Drawing**: Pen tool, shapes, boolean operations
-- **Typography**: Rich text editing with custom fonts
-- **Export**: SVG, PDF, and PNG export
-- **Gestures**: Intuitive gesture-based navigation
-- **Animations**: Physics-based micro-interactions
-- **Privacy-First**: All data stays on device
+- **Professional Vector Tools**: Pen tool with Bezier curves, shapes, boolean operations
+- **Advanced Typography**: Rich text editing with 7 fonts, full weight control
+- **Gradient Editor**: Visual gradient creation with unlimited color stops
+- **Layer Management**: Full hierarchy with drag-and-drop reordering
+- **Transform Controls**: Visual handles for rotation, scaling, and positioning
+- **Export**: SVG, PDF, and PNG export with quality controls
+- **Gestures**: Intuitive pinch-zoom, pan, and multi-touch interactions
+- **Animations**: Physics-based micro-interactions at 60fps
+- **Undo/Redo**: Complete history management (100 actions)
+- **Performance**: Vector caching, BVH hit-testing for optimal speed
+- **Accessibility**: Full VoiceOver support, Dynamic Type
+- **Keyboard Shortcuts**: 40+ shortcuts for power users
+- **IAP**: In-app purchases for Pro features and asset packs
+- **Privacy-First**: All data stays on device, no tracking
 
 ## Tech Stack
 
@@ -76,6 +84,7 @@ The app uses Zustand for state management with the following stores:
 - `canvasStore`: Manages canvas state (zoom, pan, tools, selection)
 - `assetStore`: Manages asset library
 - `iapStore`: Manages in-app purchases
+- `historyStore`: Manages undo/redo history
 
 ### Database
 
@@ -90,9 +99,23 @@ SQLite is used for local data persistence with the following tables:
 The `VectorEngine` class provides:
 
 - Path manipulation and boolean operations
-- Hit testing
+- Hit testing with BVH tree optimization
 - Geometric transformations
 - Shape creation utilities
+- Vector caching for performance
+
+The `PenTool` class provides:
+
+- Bezier curve editing with anchor points
+- Handle manipulation for smooth curves
+- Path creation and closing
+- Hit testing for points and handles
+
+The `AlignmentUtils` class provides:
+
+- Alignment operations (left, center, right, top, middle, bottom)
+- Distribution operations (horizontal, vertical)
+- Smart bounds calculation
 
 ### Export
 
